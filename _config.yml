@@ -1,0 +1,16 @@
+# GitHub Pages Configuration
+title: Global Time Clock & Date Planning
+description: Elegant multi-timezone digital clock and date planning invitation
+theme: null
+plugins:
+  - jekyll-feed
+
+# Build settings
+markdown: kramdown
+permalink: pretty
+
+# Collections
+collections:
+  pages:
+    output: true
+    permalink: /:name/
