@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rencana Kita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0f1419;
+    --bg-soft: #1a1f28;
+    --bg-card: #242d3a;
+    --card: #f5f1eb;
+    --card-edge: #e8ddf5;
+    --ink: #1a1a1a;
+    --ink-soft: #666666;
+    --accent: #d4a574;
+    --accent-deep: #b8956a;
+    --rose: #c9746f;
+    --rose-deep: #a85a54;
+    --line: rgba(245,241,235,0.08);
+    --line-soft: rgba(245,241,235,0.04);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body{
+    margin: 0;
+    min-height: 100vh;
+    background: 
+      radial-gradient(ellipse 1200px 800px at 50% -5%, rgba(212,165,116,0.08), transparent),
+      linear-gradient(135deg, rgba(201,116,111,0.04) 0%, transparent 50%),
+      var(--bg);
+    color: var(--card);
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 80px 24px 100px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(212, 165, 116, 0.05), transparent 40%),
+      radial-gradient(circle at 80% 20%, rgba(201, 116, 111, 0.04), transparent 40%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .sheet{
+    width: 100%;
+    max-width: 620px;
+    animation: fadeInDown 0.8s ease-out;
+  }
+
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .eyebrow{
+    text-align: center;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-size: 10px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 12px;
+    opacity: 0.9;
+  }
+
+  h1{
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 500;
+    text-align: center;
+    font-size: clamp(42px, 8vw, 62px);
+    margin: 0 0 8px;
+    color: var(--card);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    animation: fadeInDown 0.8s ease-out 0.1s backwards;
+  }
+
+  .sub{
+    text-align: center;
+    color: rgba(245,241,235,0.58);
+    font-size: 15px;
+    max-width: 420px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    animation: fadeInDown 0.8s ease-out 0.2s backwards;
+  }
+
+  .sprig{
+    display: block;
+    margin: 32px auto;
+    width: 140px;
+    opacity: 0.65;
+    animation: fadeInDown 0.8s ease-out 0.15s backwards;
+  }
+
+  .divider-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 36px 0;
+    gap: 16px;
+    opacity: 0.6;
+  }
+
+  .divider-line::before,
+  .divider-line::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--line), transparent);
+  }
+
+  .divider-icon {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.5;
+  }
+
+  section { 
+    margin-bottom: 48px;
+    animation: fadeInUp 0.8s ease-out backwards;
+  }
+
+  section:nth-of-type(1) { animation-delay: 0.2s; }
+  section:nth-of-type(2) { animation-delay: 0.3s; }
+  section:nth-of-type(3) { animation-delay: 0.4s; }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .section-label{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .section-label::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.7;
+  }
+
+  .section-label::after{
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--accent), transparent);
+    opacity: 0.3;
+  }
+
+  .row{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .opt{
+    background: linear-gradient(135deg, var(--bg-soft) 0%, var(--bg-card) 100%);
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    padding: 24px 20px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--card);
+    font-family: 'Montserrat', sans-serif;
+    transition: all 0.35s cubic-bezier(0.23, 1, 0.320, 1);
+    position: relative;
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+  }
+
+  .opt::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, transparent, rgba(212, 165, 116, 0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .opt:hover{ 
+    border-color: rgba(212, 165, 116, 0.6);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  .opt:hover::before { opacity: 1; }
+
+  .opt:focus-visible{ 
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .opt.selected{
+    background: linear-gradient(135deg, rgba(212,165,116,0.12) 0%, rgba(201,116,111,0.08) 100%);
+    border-color: var(--accent);
+    box-shadow: 0 16px 40px rgba(212, 165, 116, 0.15);
+  }
+
+  .opt .day{
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(245,241,235,0.45);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .opt .date{
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--card);
+    line-height: 1.2;
+  }
+
+  .opt .check{
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid rgba(245,241,235,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.35s ease;
+    background: transparent;
+  }
+
+  .opt.selected .check{
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(212, 165, 116, 0.4);
+  }
+
+  .opt.selected .check::after{
+    content: "";
+    width: 5px;
+    height: 8px;
+    border-right: 2px solid var(--bg);
+    border-bottom: 2px solid var(--bg);
+    transform: rotate(45deg) translate(-1px, -2px);
+  }
+
+  .dress{
+    padding-top: 18px;
+  }
+
+  .dress .name{
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    color: var(--card);
+  }
+
+  .dress .desc{
+    font-size: 12px;
+    color: rgba(245,241,235,0.48);
+    margin-bottom: 14px;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .swatches{
+    display: flex;
+    gap: 10px;
+  }
+
+  .chip{
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(245,241,235,0.2);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.2);
+    transition: all 0.25s ease;
+    cursor: pointer;
+  }
+
+  .chip:hover {
+    transform: scale(1.1);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1), 0 6px 16px rgba(0,0,0,0.3);
+  }
+
+  /* recap */
+  .recap{
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.7s cubic-bezier(0.23, 1, 0.320, 1), 
+                opacity 0.5s ease 0.1s;
+  }
+
+  .recap.show{
+    max-height: 500px;
+    opacity: 1;
+  }
+
+  .card{
+    background: linear-gradient(135deg, var(--card) 0%, rgba(245,241,235,0.98) 100%);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 42px 38px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 24px 64px -12px rgba(0,0,0,0.4),
+                0 0 1px rgba(245,241,235,0.5) inset;
+    border: 1px solid rgba(245,241,235,0.6);
+    animation: cardPop 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+  }
+
+  @keyframes cardPop {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .card::before, .card::after{
+    content: "";
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--card-edge), transparent);
+  }
+
+  .card::before{ 
+    top: 16px;
+  }
+
+  .card::after{ 
+    bottom: 16px;
+  }
+
+  .card .tag{
+    font-size: 9.5px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+    margin-bottom: 14px;
+    font-weight: 700;
+    opacity: 0.8;
+  }
+
+  .card .headline{
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 28px;
+    margin: 0 0 24px;
+    color: var(--ink);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .card .grid{
+    display: flex;
+    justify-content: center;
+    gap: 36px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .card .field {
+    min-width: 100px;
+  }
+
+  .card .field .k{
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    font-weight: 600;
+    opacity: 0.75;
+  }
+
+  .card .field .v{
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .card .note{
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-weight: 300;
+    line-height: 1.7;
+    letter-spacing: 0.01em;
+  }
+
+  .hint{
+    text-align: center;
+    font-size: 12px;
+    color: rgba(245,241,235,0.32);
+    margin-top: 20px;
+    letter-spacing: 0.02em;
+    transition: opacity 0.4s ease;
+    font-weight: 300;
+  }
+
+  /* Responsif */
+  @media (max-width: 480px) {
+    body {
+      padding: 60px 16px 80px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 7vw, 48px);
+      margin-bottom: 6px;
+    }
+
+    .sub {
+      font-size: 14px;
+      margin-bottom: 36px;
+    }
+
+    .row {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .card {
+      padding: 32px 24px;
+    }
+
+    .card .grid {
+      gap: 24px;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .opt {
+      padding: 20px 16px;
+    }
+
+    .opt .date {
+      font-size: 22px;
+    }
+
+    .card .headline {
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+
+    .card .field .v {
+      font-size: 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* Smooth scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(245, 241, 235, 0.05);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(212, 165, 116, 0.3);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 165, 116, 0.5);
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="eyebrow">✦ Untuk Kamu ✦</div>
+  <h1>Rencana Kita</h1>
+  <p class="sub">Pilih tanggal yang cocok, lalu tentukan mau tampil seperti apa. Sisanya biar aku yang atur dengan sempurna.</p>
+
+  <svg class="sprig" viewBox="0 0 120 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 12 H48" stroke="#d4a574" stroke-width="1.5"/>
+    <path d="M72 12 H118" stroke="#d4a574" stroke-width="1.5"/>
+    <path d="M60 12 C55 4, 45 4, 40 10 C45 8, 52 8, 60 12 C52 16, 45 16, 40 14 C45 20, 55 20, 60 12Z" fill="#d4a574"/>
+    <path d="M60 12 C65 4, 75 4, 80 10 C75 8, 68 8, 60 12 C68 16, 75 16, 80 14 C75 20, 65 20, 60 12Z" fill="#d4a574"/>
+  </svg>
+
+  <section>
+    <div class="section-label">Tanggal</div>
+    <div class="row" id="dateRow">
+      <button class="opt" data-value="31 Agustus" data-day="Senin">
+        <span class="check"></span>
+        <div class="day">Senin</div>
+        <div class="date">31 Agustus</div>
+      </button>
+      <button class="opt" data-value="1 September" data-day="Selasa">
+        <span class="check"></span>
+        <div class="day">Selasa</div>
+        <div class="date">1 September</div>
+      </button>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Jam</div>
+    <div class="row" id="timeRow">
+      <button class="opt" data-value="16.00 – 21.00">
+        <span class="check"></span>
+        <div class="day">Sore ke Malam</div>
+        <div class="date">16.00 – 21.00</div>
+      </button>
+      <button class="opt" data-value="17.00 – 22.00">
+        <span class="check"></span>
+        <div class="day">Sore ke Malam</div>
+        <div class="date">17.00 – 22.00</div>
+      </button>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Dresscode</div>
+    <div class="row" id="dressRow">
+      <button class="opt dress" data-value="Krem + Jeans">
+        <span class="check"></span>
+        <div class="name">Krem &amp; Jeans</div>
+        <div class="desc">Atasan krem lembut, dipadu jeans</div>
+        <div class="swatches">
+          <span class="chip" style="background: linear-gradient(135deg, #e8d4b8 0%, #d9c39e 100%);"></span>
+          <span class="chip" style="background: linear-gradient(135deg, #4a5a72 0%, #3d4a5c 100%);"></span>
+        </div>
+      </button>
+      <button class="opt dress" data-value="Kemeja + Jeans">
+        <span class="check"></span>
+        <div class="name">Kemeja &amp; Jeans</div>
+        <div class="desc">Kemeja rapi, dipadu jeans</div>
+        <div class="swatches">
+          <span class="chip" style="background: linear-gradient(135deg, #f5f1eb 0%, #e8e0d4 100%);"></span>
+          <span class="chip" style="background: linear-gradient(135deg, #4a5a72 0%, #3d4a5c 100%);"></span>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <div class="recap" id="recap">
+    <div class="card">
+      <div class="tag">✓ Sudah Diatur</div>
+      <p class="headline">Sampai ketemu, ya.</p>
+      <div class="grid">
+        <div class="field">
+          <div class="k">Tanggal</div>
+          <div class="v" id="recapDate">—</div>
+        </div>
+        <div class="field">
+          <div class="k">Jam</div>
+          <div class="v" id="recapTime">—</div>
+        </div>
+        <div class="field">
+          <div class="k">Dresscode</div>
+          <div class="v" id="recapDress">—</div>
+        </div>
+      </div>
+      <p class="note">Tinggal datang tepat waktu dan bawa senyum terbaikmu. Aku tunggu kamu ♡</p>
+    </div>
+  </div>
+
+  <p class="hint" id="hint">Pilih tanggal, jam, dan dresscode di atas.</p>
+
+</div>
+
+<script>
+  const dateRow = document.getElementById('dateRow');
+  const timeRow = document.getElementById('timeRow');
+  const dressRow = document.getElementById('dressRow');
+  const recap = document.getElementById('recap');
+  const recapDate = document.getElementById('recapDate');
+  const recapTime = document.getElementById('recapTime');
+  const recapDress = document.getElementById('recapDress');
+  const hint = document.getElementById('hint');
+
+  let chosenDate = null;
+  let chosenTime = null;
+  let chosenDress = null;
+
+  function wireRow(row, onPick){
+    row.querySelectorAll('.opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        row.querySelectorAll('.opt').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        onPick(btn.dataset.value, btn.dataset.day || null);
+      });
+    });
+  }
+
+  wireRow(dateRow, (val, day) => {
+    chosenDate = day ? `${day}, ${val}` : val;
+    update();
+  });
+
+  wireRow(timeRow, (val) => {
+    chosenTime = val;
+    update();
+  });
+
+  wireRow(dressRow, (val) => {
+    chosenDress = val;
+    update();
+  });
+
+  function update(){
+    if(chosenDate && chosenTime && chosenDress){
+      recapDate.textContent = chosenDate;
+      recapTime.textContent = chosenTime;
+      recapDress.textContent = chosenDress;
+      recap.classList.add('show');
+      hint.style.opacity = '0';
+    } else {
+      recap.classList.remove('show');
+      hint.style.opacity = '1';
+    }
+  }
+</script>
+</body>
+</html>
